@@ -16,6 +16,16 @@ Stable 30 FPS is still pending. Heavy scenes can stall even without texture uplo
 
 See the [S8+ bring-up notes](docs/dream2lte-bringup.md), the [latest test results and handoff](docs/CONTINUE_IOS_S8_PLUS.md), and the [driver journal](docs/dream2lte-fts-transport.md). The S8 installation instructions below target SM-G950F. The S8+ uses a different partition layout and requires its own verified images and backups.
 
+## Galaxy S8+ roadmap
+
+- [x] Boot to SpringBoard with touch input.
+- [x] Bring up all 8 CPU cores and 2 GiB of RAM with 4 KiB pages.
+- [x] Render the interface on Mali-G71 through OpenGL ES and Mesa/Panfrost.
+- [x] Verify pipelined display flips and direct texture uploads on hardware.
+- [ ] Profile draw calls and GPU waits with repeatable gestures, then target stable 30 FPS.
+- [ ] Check visual artifacts in App Library, widgets and transitions under the same test workload.
+- [ ] Validate CPU frequency scaling with voltage and temperature monitoring.
+
 ## Original Galaxy S8 status
 
 **iOS 16.7 on the Samsung Galaxy S8 (SM-G950F, Exynos 8895, `dreamlte`).**
@@ -50,7 +60,7 @@ This project ports Apple's open-source XNU kernel (xnu-8796, the iOS 16 generati
 - **No GPU.** The Mali-G71 cannot run iOS's Metal / AGX drivers, so hardware graphics is not realistic.
 - Security is off: permissive AMFI/sandbox, stub AppleKeyStore. Do not put anything personal on it.
 
-## Roadmap
+## Original Galaxy S8 roadmap
 
 - [x] S6SY761 touch driver in XNU
 - [x] Fix the 4-core stalls (physical timer)
